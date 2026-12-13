@@ -1,8 +1,15 @@
 # Credits
 
-The music is composed and rendered by Mickaël Rémond with Traceline
-Ambient. Most of what is heard is synthesised by the engine. Some pieces
-are rendered with instrument samples made by others.
+Credit the catalog as **Music by Mickaël Rémond, made with Traceline
+Ambient, [CC BY 4.0](LICENSE)**. This license applies to the scores and
+companion files in `pieces/`, the playlists in `playlists/`, the composition
+sketches and notes in `sketches/`, and the published music renders. It does
+not change the terms of earlier Apache 2.0 distributions of the scores.
+If you adapt the music, indicate that you changed it.
+
+Most of what is heard is synthesised by the engine. Some pieces are
+rendered with instrument samples made by others. Those samples and their
+notices are not part of the score pack and retain their own licenses.
 
 ## Recorded piano and drums
 

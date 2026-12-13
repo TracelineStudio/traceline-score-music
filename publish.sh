@@ -6,7 +6,8 @@
 #   ./publish.sh --push   builds it and publishes it
 #
 # It reads the files of the release from audio/, where they are made (see
-# releases/DATE/release.md), and the page from docs/index.html.
+# releases/DATE/release.md), the page from docs/index.html, and the
+# pinned text downloads from score-packs/. It needs unzip and shasum.
 #
 # Why the page has its own copy of the audio: the browsers built on WebKit,
 # Safari among them, refuse a sound that reaches them through a redirect to
@@ -44,6 +45,16 @@ cp "$page" "$site/index.html"
 cp "$here/docs/favicon.png" "$here/docs/apple-touch-icon.png" "$site/"
 # Nothing here is to be processed: the files are served as they are.
 touch "$site/.nojekyll"
+
+# Keep earlier pack URLs working when the page begins linking to a new one.
+for pack in "$here"/score-packs/v*/score-pack.zip; do
+    directory=$(dirname "$pack")
+    to=$site/scores/$(basename "$directory")
+    (cd "$directory" && shasum -a 256 -c SHA256SUMS)
+    mkdir -p "$to"
+    unzip -q "$pack" -d "$to"
+    cp "$pack" "$directory/SHA256SUMS" "$to/"
+done
 
 for piece in $pieces; do
     cp "$audio/$piece.flac" "$site/audio/$piece.flac"

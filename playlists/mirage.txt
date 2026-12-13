@@ -1,0 +1,7 @@
+format 1
+title Mirage
+repeat no
+
+[mirage]
+piece ../pieces/mirage.txt
+passes 2

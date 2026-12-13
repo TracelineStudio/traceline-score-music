@@ -12,10 +12,10 @@
 # starts with « TO WRITE ».
 #
 # The engine is the clone beside this one, ../traceline-score, at the
-# commit it is on: the playlists in sources/ read their pieces there. It
-# must have no change of its own under crates/, and its commit must be on
-# GitHub before anything is published, since the page links each piece to
-# its text at that commit.
+# commit it is on (override the path with ENGINE). Only the renderer and
+# bank come from it. The scores and playlists come from the committed
+# catalog here, and must match the current score pack. Both commits must
+# be on GitHub before the render can be published.
 #
 # The new files are made in audio/next/ and those of the last version stay
 # in audio/ until the new ones are published, so that both can be heard.
@@ -25,7 +25,7 @@
 # To add a piece: a line in « The renders » below, and what publish.sh and
 # docs/index.html ask for, which the top of each says.
 #
-# It needs cargo, flac, ffmpeg and, to publish, gh.
+# It needs cargo, flac, ffmpeg, Python 3, unzip and, to publish, gh.
 set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)
@@ -37,14 +37,21 @@ engine_url=https://github.com/TracelineStudio/traceline-score
 music_url=https://github.com/TracelineStudio/traceline-score-music
 todo="TO WRITE"
 
-if [ ! -d "$here/../traceline-score/crates/ambient" ]; then
-    echo "no engine beside this repository: clone $engine_url as ../traceline-score" >&2
+engine=${ENGINE:-$here/../traceline-score}
+if [ ! -d "$engine/crates/ambient" ]; then
+    echo "engine not found: clone $engine_url as ../traceline-score or set ENGINE" >&2
     exit 1
 fi
-engine=$(cd "$here/../traceline-score" && pwd)
+engine=$(cd "$engine" && pwd)
+recipe=crates/ambient/bank/recipe.txt
 
-# Whether the engine's commit is on GitHub, as far as this clone knows.
-pushed() { [ -n "$(git -C "$engine" branch -r --contains "$1" 2>/dev/null)" ]; }
+# Whether the commit is on an origin branch, as far as the clone knows.
+pushed() { git -C "$1" branch -r --list 'origin/*' --contains "$2" | grep -q .; }
+
+catalog_clean() {
+    git -C "$here" diff --quiet "$1" -- pieces playlists sketches score-packs \
+        LICENSE CREDITS.md release.sh publish.sh score-pack.py
+}
 
 # A number of samples as the page writes a length.
 clock() { printf '%d:%02d' $(($1 / rate / 60)) $(($1 / rate % 60)); }
@@ -58,6 +65,11 @@ if [ "${1:-}" = "--publish" ]; then
     fi
     version=$(cat "$next/version")
     commit=$(cat "$next/commit")
+    if [ ! -f "$next/catalog-commit" ]; then
+        echo "the staged audio has no catalog revision: run ./release.sh again" >&2
+        exit 1
+    fi
+    catalog_commit=$(cat "$next/catalog-commit")
     short=$(printf '%s' "$commit" | cut -c1-7)
     notes=$here/releases/$version/release.md
 
@@ -66,11 +78,16 @@ if [ "${1:-}" = "--publish" ]; then
         exit 1
     fi
     git -C "$engine" fetch --quiet origin || true
-    if ! pushed "$commit"; then
-        echo "the engine's commit $short is not on GitHub: push it, the page links to it" >&2
+    if ! pushed "$engine" "$commit"; then
+        echo "the engine's commit $short is not on GitHub" >&2
         exit 1
     fi
     cd "$here"
+    git fetch --quiet origin || true
+    if ! pushed "$here" "$catalog_commit" || ! catalog_clean "$catalog_commit"; then
+        echo "the staged catalog must be on GitHub and unchanged before publishing" >&2
+        exit 1
+    fi
     if [ "$(git branch --show-current)" != main ]; then
         echo "this repository is not on main" >&2
         exit 1
@@ -111,7 +128,16 @@ fi
 
 # ----------------------------------------------------------------- render
 
+catalog_commit=$(git -C "$here" rev-parse HEAD)
+if ! catalog_clean "$catalog_commit"; then
+    echo "commit the catalog, score pack and release tools before rendering" >&2
+    exit 1
+fi
+pack_version=$(cat "$here/score-packs/current")
+python3 "$here/score-pack.py" check "$pack_version"
+pack_hash=$(awk '{ print $1 }' "$here/score-packs/$pack_version/SHA256SUMS")
 commit=$(git -C "$engine" rev-parse HEAD)
+recipe_hash=$(shasum -a 256 "$engine/$recipe" | awk '{ print $1 }')
 short=$(printf '%s' "$commit" | cut -c1-7)
 if ! git -C "$engine" diff --quiet HEAD -- crates Cargo.toml Cargo.lock; then
     echo "the engine in $engine has changes that are in no commit: a render of it could not be made again" >&2
@@ -122,7 +148,7 @@ behind=$(git -C "$engine" rev-list --count HEAD..origin/main 2>/dev/null || echo
 warnings=
 [ "$behind" = 0 ] ||
     warnings="the engine is at $short, $behind commits behind its main on GitHub: this is not its latest"
-pushed "$commit" ||
+pushed "$engine" "$commit" ||
     warnings="$warnings${warnings:+
 }the engine's commit $short is not on GitHub: push it before publishing"
 [ -z "$warnings" ] || echo "$warnings"
@@ -134,16 +160,30 @@ cd "$here"
 day=$(date +%Y-%m-%d)
 version=$day
 n=2
-while git rev-parse -q --verify "refs/tags/$version" >/dev/null; do
+while git rev-parse -q --verify "refs/tags/$version" >/dev/null ||
+    [ -n "$(git ls-files "releases/$version/")" ]; do
     version=$day-$n
     n=$((n + 1))
 done
 old=$(cat "$next/version" 2>/dev/null || true)
 if [ -n "$old" ] && [ "$old" != "$version" ] && [ -d "releases/$old" ] &&
-    ! git rev-parse -q --verify "refs/tags/$old" >/dev/null; then
+    ! git rev-parse -q --verify "refs/tags/$old" >/dev/null &&
+    [ -z "$(git ls-files "releases/$old/")" ]; then
     mv "releases/$old" "releases/$version"
 fi
 before=$(git tag --sort=-creatordate | head -1)
+notes=releases/$version/release.md
+catalog_line="Catalog commit: \`$catalog_commit\`"
+engine_line="Engine commit: \`$commit\`"
+recipe_line="Bank recipe: \`$recipe\` (SHA-256 \`$recipe_hash\`)"
+if [ -f "$notes" ] && ! grep -Fxq "$catalog_line" "$notes"; then
+    echo "$notes is from another catalog commit: move the draft before re-rendering" >&2
+    exit 1
+fi
+if [ -f "$notes" ] && { ! grep -Fxq "$engine_line" "$notes" || ! grep -Fxq "$recipe_line" "$notes"; }; then
+    echo "$notes is from another engine or bank recipe: move the draft before re-rendering" >&2
+    exit 1
+fi
 
 rm -rf "$next"
 mkdir -p "$next" "releases/$version"
@@ -155,8 +195,8 @@ bank=$next/traceline-ambient.sf2
 tool=$next/render
 (
     cd "$engine"
-    crates/ambient/bank/fetch.sh crates/ambient/bank/recipe.txt target/ambient/bank-sources "$bank"
-    cargo build --release -p traceline-score --features soundfont --example render
+    crates/ambient/bank/fetch.sh "$recipe" target/ambient/bank-sources "$bank"
+    cargo build --locked --release -p traceline-score --features soundfont --example render
     cp target/release/examples/render "$tool"
 )
 
@@ -170,7 +210,7 @@ one() (
     name=$1 title=$2 album=$3 fade=$4
     shift 4
     wav=$next/$name.wav
-    cd "$engine"
+    cd "$here"
     "$tool" "$@" --bits 16 --out "$wav"
     if [ "$fade" = faded ]; then
         mv "$wav" "$next/$name-raw.wav"
@@ -192,25 +232,23 @@ render() {
     names="$names $1"
 }
 
-# The renders. An album and Blazing Rides are playlists of the engine,
-# which end by themselves. A written piece is played through twice and
-# left at its own end, by the playlist of its name in sources/. Cloister
-# and Chapel are generated and have no end: eight minutes of each.
-lists=crates/ambient/playlists
-texts=crates/ambient/pieces
+# Albums and Blazing Rides end on their own. The standalone playlists
+# play a piece through twice. Chapel and Cloister are rendered for eight minutes.
+lists=$here/playlists
+texts=$here/pieces
 pieces="Traceline Ambient: pieces"
-render Nebula "Nebula" "Nebula" whole --playlist $lists/nebula.txt
-render Nebula-binaural "Nebula (binaural, for headphones)" "Nebula" whole --playlist $lists/nebula.txt --binaural
-render Solstice "Solstice" "Solstice" whole --playlist $lists/solstice.txt --soundfont "$bank"
-render Solstice-binaural "Solstice (binaural, for headphones)" "Solstice" whole --playlist $lists/solstice.txt --soundfont "$bank" --binaural
-render Attic "Attic" "$pieces" whole --playlist "$here/sources/attic.txt"
-render Blazing-Rides "Blazing Rides" "$pieces" whole --playlist $lists/blazing-rides.txt --soundfont "$bank"
-render Chapel "Chapel" "$pieces" faded --piece $texts/chapel.txt --soundfont "$bank" --minutes 8
-render Cloister "Cloister" "$pieces" faded --piece $texts/cloister.txt --minutes 8
-render Lantern "Lantern" "$pieces" whole --playlist "$here/sources/lantern.txt"
-render Mirage "Mirage" "$pieces" whole --playlist "$here/sources/mirage.txt"
-render Shore "Shore" "$pieces" whole --playlist "$here/sources/shore.txt"
-render Tide "Tide" "$pieces" whole --playlist "$here/sources/tide.txt"
+render Nebula "Nebula" "Nebula" whole --playlist "$lists/nebula.txt"
+render Nebula-binaural "Nebula (binaural, for headphones)" "Nebula" whole --playlist "$lists/nebula.txt" --binaural
+render Solstice "Solstice" "Solstice" whole --playlist "$lists/solstice.txt" --soundfont "$bank"
+render Solstice-binaural "Solstice (binaural, for headphones)" "Solstice" whole --playlist "$lists/solstice.txt" --soundfont "$bank" --binaural
+render Attic "Attic" "$pieces" whole --playlist "$lists/attic.txt"
+render Blazing-Rides "Blazing Rides" "$pieces" whole --playlist "$lists/blazing-rides.txt" --soundfont "$bank"
+render Chapel "Chapel" "$pieces" faded --piece "$texts/chapel.txt" --soundfont "$bank" --minutes 8
+render Cloister "Cloister" "$pieces" faded --piece "$texts/cloister.txt" --minutes 8
+render Lantern "Lantern" "$pieces" whole --playlist "$lists/lantern.txt"
+render Mirage "Mirage" "$pieces" whole --playlist "$lists/mirage.txt"
+render Shore "Shore" "$pieces" whole --playlist "$lists/shore.txt"
+render Tide "Tide" "$pieces" whole --playlist "$lists/tide.txt"
 
 failed=
 for job in $jobs; do
@@ -232,6 +270,12 @@ if [ "$(git -C "$engine" rev-parse HEAD)" != "$commit" ] ||
     exit 1
 fi
 
+if [ "$(git rev-parse HEAD)" != "$catalog_commit" ] || ! catalog_clean "$catalog_commit" ||
+    ! python3 "$here/score-pack.py" check "$pack_version"; then
+    echo "the catalog changed while it was rendered: run this again" >&2
+    exit 1
+fi
+
 # What changed: the sound of a file is compared with the published one's,
 # whatever its tags and whatever encoded it.
 changed=
@@ -247,13 +291,13 @@ for name in $names; do
     fi
 done
 
-# The page: the engine's commit in every link to it, the day and the
-# commit at its foot, and each length.
+# The page: point text links to the pack used for this render and update
+# the engine attribution and playback lengths.
 edit() {
     sed "$@" "$page" >"$page.new"
     mv "$page.new" "$page"
 }
-edit -E "s#(traceline-score/(blob|tree)/)[0-9a-f]{40}#\\1$commit#g"
+edit -E "s#href=\"scores/v[0-9]+/#href=\"scores/$pack_version/#g"
 engine_version=$(sed -n 's/^version = "\(.*\)"/\1/p' "$engine/Cargo.toml" | head -1)
 awk -v day="$(LC_ALL=C date '+%-d %B %Y')" -v url="$engine_url" \
     -v version="$engine_version" -v commit="$commit" -v short="$short" '
@@ -264,7 +308,7 @@ awk -v day="$(LC_ALL=C date '+%-d %B %Y')" -v url="$engine_url" \
         skip = 1
         next
     }
-    /Every piece here is a text file/ { skip = 0 }
+    /The text links open the catalog scores/ { skip = 0 }
     !skip { print }
 ' "$page" >"$page.new"
 mv "$page.new" "$page"
@@ -302,11 +346,6 @@ done
 # a line for each thing it cannot.
 (cd "$next" && shasum -a 256 ./*.flac | sed 's|\./||') >"releases/$version/SHA256SUMS"
 
-notes=releases/$version/release.md
-if [ -f "$notes" ] && ! grep -q "$commit" "$notes"; then
-    mv "$notes" "$notes.before"
-    echo "releases/$version/release.md was for another commit of the engine: kept as release.md.before"
-fi
 if [ ! -f "$notes" ]; then
     count=$(echo $names | wc -w | tr -d ' ')
     {
@@ -346,11 +385,14 @@ if [ ! -f "$notes" ]; then
         echo
         echo "## How it was made"
         echo
-        echo "By \`release.sh\` of this repository as it is at this version, which holds"
-        echo "the commands, with the engine at commit"
-        echo "\`$commit\` of"
-        echo "<$engine_url>"
-        echo "and the general bank built from the recipe of that commit."
+        echo "By \`release.sh\` at the catalog commit, using music-local scores and playlists."
+        echo
+        echo "$catalog_line"
+        echo "Score pack: [\`$pack_version\`]($music_url/tree/$catalog_commit/score-packs/$pack_version) (SHA-256 \`$pack_hash\`)"
+        echo "$engine_line"
+        echo "$recipe_line"
+        echo
+        echo "[Engine source]($engine_url/tree/$commit) · [Bank recipe]($engine_url/blob/$commit/$recipe)"
         echo
         echo "The checksums in \`SHA256SUMS\` are those of the FLAC files, tags included."
     } >"$notes"
@@ -358,6 +400,7 @@ fi
 
 printf '%s\n' "$version" >"$next/version"
 printf '%s\n' "$commit" >"$next/commit"
+printf '%s\n' "$catalog_commit" >"$next/catalog-commit"
 
 # The page as it will be, to be tried in site/.
 AUDIO=$next "$here/publish.sh"

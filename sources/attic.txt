@@ -1,7 +1,0 @@
-format 1
-title Attic
-repeat no
-
-[attic]
-piece ../../traceline-score/crates/ambient/pieces/attic.txt
-passes 2

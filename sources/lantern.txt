@@ -1,7 +1,0 @@
-format 1
-title Lantern
-repeat no
-
-[lantern]
-piece ../../traceline-score/crates/ambient/pieces/lantern.txt
-passes 2

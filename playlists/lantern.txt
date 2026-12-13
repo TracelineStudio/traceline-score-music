@@ -1,0 +1,7 @@
+format 1
+title Lantern
+repeat no
+
+[lantern]
+piece ../pieces/lantern.txt
+passes 2
