@@ -1,23 +1,23 @@
 # Traceline Ambient: the music
 
-Music made with [Traceline Ambient](https://github.com/TracelineWriter/traceline-ambient),
+Music made with [Traceline Ambient](https://github.com/TracelineStudio/traceline-score),
 a tool for making ambient and lofi music in plain text: an album, *Nebula*,
 a mini album, *Solstice*, and the pieces that ship with the engine.
 
 The audio is not in this repository. Each version is published as a
-[release](https://github.com/TracelineWriter/traceline-ambient-music/releases),
+[release](https://github.com/TracelineStudio/traceline-score-music/releases),
 with its files attached, in FLAC. What is kept here is what says how each
 version was made, so that it can be made again.
 
 ## Listening
 
 In the browser, with nothing to download:
-**<https://tracelinewriter.github.io/traceline-ambient-music/>**. The page
+**<https://tracelinestudio.github.io/traceline-score-music/>**. The page
 is `docs/index.html` here, and `publish.sh` builds and publishes it with
 its own copy of the audio: the top of that script says why.
 
 To keep the files, take the latest
-[release](https://github.com/TracelineWriter/traceline-ambient-music/releases/latest).
+[release](https://github.com/TracelineStudio/traceline-score-music/releases/latest).
 
 | File | Is |
 | --- | --- |
@@ -48,7 +48,7 @@ script says how.
 
 `sources/` holds the small playlists that say how often a written piece is
 played through before it is left at its own end. They read the pieces from
-a clone of the engine beside this one.
+a clone of the engine at `../traceline-score`.
 
 ## Licence
 

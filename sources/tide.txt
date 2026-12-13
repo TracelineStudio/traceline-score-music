@@ -3,5 +3,5 @@ title Tide
 repeat no
 
 [tide]
-piece ../../traceline-ambient/crates/ambient/pieces/tide.txt
+piece ../../traceline-score/crates/ambient/pieces/tide.txt
 passes 2

@@ -3,5 +3,5 @@ title Shore
 repeat no
 
 [shore]
-piece ../../traceline-ambient/crates/ambient/pieces/shore.txt
+piece ../../traceline-score/crates/ambient/pieces/shore.txt
 passes 2

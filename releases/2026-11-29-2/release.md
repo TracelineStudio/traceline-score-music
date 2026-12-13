@@ -43,7 +43,7 @@ the files of the first version, to the bit: their checksums are the same.
 ## How it was made
 
 The engine at commit `0f53b8a04844f82db392726c217b01f636e36917` of
-<https://github.com/TracelineWriter/traceline-ambient>, built with the
+<https://github.com/TracelineStudio/traceline-score>, built with the
 `soundfont` feature. The commands are run from the root of that clone,
 with this repository cloned beside it.
 
@@ -67,7 +67,7 @@ played through twice and left at its own end, by the playlist of its name
 in `sources/`:
 
 ```bash
-cargo run -p traceline-ambient --release --example render -- --playlist ../traceline-ambient-music/sources/lantern.txt --bits 16 --out Lantern.wav
+cargo run -p traceline-ambient --release --example render -- --playlist ../traceline-score-music/sources/lantern.txt --bits 16 --out Lantern.wav
 ```
 
 The generated pieces have no end. *Cloister* and *Chapel* are eight minutes

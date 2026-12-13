@@ -97,7 +97,7 @@ piece is lower, at 0.39 of full scale against 0.46.
 ## How it was made
 
 The engine at commit `2bdc3309fbfdb27b1ca808dd266362b0d430f7cf` of
-<https://github.com/TracelineWriter/traceline-ambient>, built with the
+<https://github.com/TracelineStudio/traceline-score>, built with the
 `soundfont` feature. The commands are run from the root of that clone,
 with this repository cloned beside it.
 
@@ -125,7 +125,7 @@ played through twice and left at its own end, by the playlist of its name
 in `sources/`:
 
 ```bash
-cargo run -p traceline-ambient --release --example render -- --playlist ../traceline-ambient-music/sources/lantern.txt --bits 16 --out Lantern.wav
+cargo run -p traceline-ambient --release --example render -- --playlist ../traceline-score-music/sources/lantern.txt --bits 16 --out Lantern.wav
 ```
 
 The generated pieces have no end. *Cloister* and *Chapel* are eight minutes

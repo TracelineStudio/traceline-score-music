@@ -97,7 +97,7 @@ version 2026-12-02, to the bit:
 By `release.sh` of this repository as it is at this version, which holds
 the commands, with the engine at commit
 `3877b424150be994514dd24f2f48aca4343572f1` of
-<https://github.com/TracelineWriter/traceline-ambient>
+<https://github.com/TracelineStudio/traceline-score>
 and the general bank built from the recipe of that commit.
 
 The checksums in `SHA256SUMS` are those of the FLAC files, tags included.
