@@ -2,12 +2,11 @@
 
 Music made with [Traceline Ambient](https://github.com/TracelineStudio/traceline-score),
 a tool for making ambient and lofi music in plain text: an album, *Nebula*,
-a mini album, *Solstice*, and the pieces that ship with the engine.
+a mini album, *Solstice*, and a catalog of individual pieces.
 
-The audio is not in this repository. Each version is published as a
-[release](https://github.com/TracelineStudio/traceline-score-music/releases),
-with its files attached, in FLAC. What is kept here is what says how each
-version was made, so that it can be made again.
+This repository is the home of the text scores. The audio is published
+separately as FLAC on the
+[releases page](https://github.com/TracelineStudio/traceline-score-music/releases).
 
 ## Listening
 
@@ -38,23 +37,58 @@ A version here is therefore a date. Each has a folder under `releases/`
 holding:
 
 - `release.md`: what is in it, how long each piece is, and the exact
-  commit of the engine and the commands that rendered it;
+  revisions and commands that rendered it. New builds record the catalog
+  commit, score-pack checksum, engine commit and bank recipe checksum;
 - `SHA256SUMS`: the checksums of the published files.
 
-`release.sh` makes a version: it renders every piece again with the engine
-as it is, says which files changed, sets the page and writes the folder of
-the version, then publishes it once its notes are written. The top of that
-script says how.
+`release.sh` makes a version from this repository's committed catalog.
+It uses the sibling `../traceline-score` checkout (or `ENGINE`) only for
+its renderer and bank recipe. It compares the new audio with the previous
+version, updates the page and writes a draft release folder. The top of
+that script explains how to build and publish in separate steps.
 
-`sources/` holds the small playlists that say how often a written piece is
-played through before it is left at its own end. They read the pieces from
-a clone of the engine at `../traceline-score`.
+## Scores and offline pack
+
+- `pieces/` holds the scores and their companion files.
+- `playlists/` holds the album and listening playlists, including the
+  repeat instructions used for standalone FLACs.
+- `sketches/` holds composition experiments and accompanying notes.
+  Technical notation, reading-transport and recording-input demos remain
+  with the engine. A sketch that calls for a bank or recording still
+  needs that input; the pack contains no audio or instrument samples.
+
+Download [score pack v1](score-packs/v1/score-pack.zip) and its
+[SHA256SUMS](score-packs/v1/SHA256SUMS) into the same directory. To verify
+and extract it:
+
+```sh
+shasum -a 256 -c SHA256SUMS
+unzip score-pack.zip -d score-pack
+```
+
+Keep the relative paths and include `LICENSE` and `CREDITS.md` when
+redistributing the pack. For automated consumers, pin both the archive
+URL at a full Git commit and the expected SHA-256; do not download from
+`main` at build time. Bundle the files at build time for offline use.
+The original score and playlist sources were imported from Traceline
+Score at `34906b9eeb280fd2d1f345ad33d9454b4dbc7080`, with paths adjusted
+for the catalog layout. The pack version also includes the local
+standalone playlists.
+
+When the catalog changes, create a new pack with
+`python3 score-pack.py build v2` (or the next version) and set
+`score-packs/current` to that version. Keep older packs intact so pinned
+URLs stay valid. `python3 score-pack.py check v2` verifies that the new
+pack matches the catalog. A local `./release.sh` build repoints the page's
+text links to the pack used for the render.
 
 ## Licence
 
-The music is under the Creative Commons Attribution 4.0 International
-licence: see [`LICENSE`](LICENSE). You may share it and build on it, for
-any purpose, as long as you give credit:
+The catalog scores, playlists, composition sketches, companion files
+and published music renders are under the Creative Commons Attribution
+4.0 International licence: see [`LICENSE`](LICENSE). Earlier Apache 2.0
+permissions are unchanged. You may share the music and build on it for
+any purpose, as long as you give credit and indicate any changes:
 
 > Music by Mickaël Rémond, made with Traceline Ambient, CC BY 4.0.
 

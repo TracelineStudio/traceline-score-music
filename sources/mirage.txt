@@ -1,7 +1,0 @@
-format 1
-title Mirage
-repeat no
-
-[mirage]
-piece ../../traceline-score/crates/ambient/pieces/mirage.txt
-passes 2

@@ -1,0 +1,7 @@
+format 1
+title Shore
+repeat no
+
+[shore]
+piece ../pieces/shore.txt
+passes 2
