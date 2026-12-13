@@ -151,6 +151,36 @@
   }
   .piece .links a:hover, .meta a:hover { color: var(--ink); border-color: var(--ink); }
 
+  #score-viewer {
+    width: min(54rem, calc(100% - 1.5rem)); max-width: none;
+    height: min(43rem, calc(100% - 1.5rem)); max-height: none;
+    padding: clamp(.85rem, 3vw, 1.5rem); overflow: auto;
+    color: var(--ink); background: #121420; border: 1px solid var(--faint); border-radius: 12px;
+  }
+  #score-viewer[open] { display: flex; flex-direction: column; gap: .9rem; }
+  #score-viewer::backdrop { background: rgba(9, 10, 18, .72); }
+  .score-head { display: flex; justify-content: space-between; align-items: start; gap: .75rem; }
+  .score-head .eyebrow { margin-bottom: .4rem; }
+  #score-files:not([hidden]) { display: flex; flex-wrap: wrap; gap: .4rem; }
+  #score-viewer button {
+    border: 1px solid var(--faint); border-radius: 6px; padding: .35rem .65rem;
+    color: var(--ink); background: none; font: .85rem/1.3 var(--ui); cursor: pointer;
+  }
+  #score-viewer button:hover { border-color: var(--soft); }
+  #score-viewer button[aria-pressed="true"] { background: var(--ink); color: var(--night); }
+  .score-paper {
+    flex: 1; min-height: 7rem; display: flex; flex-direction: column;
+    background: var(--night); border: 1px solid var(--faint); border-radius: 8px;
+  }
+  #score-filename, #score-status, #score-text { margin: 0; padding: .75rem 1rem; }
+  #score-filename { font: .8rem/1.4 var(--mono); color: var(--soft); border-bottom: 1px solid var(--faint); overflow-wrap: anywhere; }
+  #score-status:empty { padding: 0; }
+  #score-text {
+    flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain;
+    font: .82rem/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4;
+  }
+  #score-text:focus-visible { outline-offset: -3px; }
+
   footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--faint); color: var(--soft); font-size: .88rem; max-width: 44rem; }
   footer a { color: var(--ink); }
   footer code { font: .85em var(--mono); }
@@ -220,7 +250,7 @@
 
 <main>
   <div class="brand">
-    <span>Traceline Ambient</span>
+    <span>Traceline Score</span>
     <a href="https://github.com/TracelineStudio/traceline-score">Music written as text</a>
   </div>
 
@@ -254,7 +284,7 @@
       <p class="meta">
         <span>FLAC · 48 kHz · 16 bits</span>
         <a class="get" href="https://github.com/TracelineStudio/traceline-score-music/releases/latest/download/Nebula.flac">Download</a>
-        <a href="scores/v1/playlists/nebula.txt">Read it as text</a>
+        <a data-score href="scores/v1/playlists/nebula.txt">Read it as text</a>
       </p>
     </div>
   </section>
@@ -289,7 +319,7 @@
       <p class="meta">
         <span>FLAC · 48 kHz · 16 bits</span>
         <a class="get" href="https://github.com/TracelineStudio/traceline-score-music/releases/latest/download/Solstice.flac">Download</a>
-        <a href="scores/v1/playlists/solstice.txt">Read it as text</a>
+        <a data-score href="scores/v1/playlists/solstice.txt">Read it as text</a>
       </p>
     </div>
   </section>
@@ -305,7 +335,7 @@
           <span class="name"><b>Attic</b><time>3:55</time></span>
           <span class="about">An electric piano alone, then a bass and drums join in. Slow and warm</span>
         </button>
-        <span class="links"><a href="scores/v1/pieces/attic.txt" aria-label="Read Attic as it is written">Text</a><a href="https://github.com/TracelineStudio/traceline-score-music/releases/latest/download/Attic.flac" aria-label="Download Attic as FLAC">FLAC</a></span>
+        <span class="links"><a data-score href="scores/v1/pieces/attic.txt" aria-label="Read Attic as it is written">Text</a><a href="https://github.com/TracelineStudio/traceline-score-music/releases/latest/download/Attic.flac" aria-label="Download Attic as FLAC">FLAC</a></span>
       </li>
       <li class="piece" aria-current="false">
         <button class="card" type="button" aria-label="Play Blazing Rides, 6:23">
@@ -313,7 +343,7 @@
           <span class="name"><b>Blazing Rides</b><time>6:23</time></span>
           <span class="about">A march, a gallop, a chorale and a climb, for brass, strings and timpani</span>
         </button>
-        <span class="links"><a href="scores/v1/playlists/blazing-rides.txt" aria-label="Read Blazing Rides as it is written">Text</a><a href="https://github.com/TracelineStudio/traceline-score-music/releases/latest/download/Blazing-Rides.flac" aria-label="Download Blazing Rides as FLAC">FLAC</a></span>
+        <span class="links"><a data-score href="scores/v1/playlists/blazing-rides.txt" aria-label="Read Blazing Rides as it is written">Text</a><a href="https://github.com/TracelineStudio/traceline-score-music/releases/latest/download/Blazing-Rides.flac" aria-label="Download Blazing Rides as FLAC">FLAC</a></span>
       </li>
       <li class="piece" aria-current="false">
         <button class="card" type="button" aria-label="Play Chapel, 8:00">
@@ -321,7 +351,7 @@
           <span class="name"><b>Chapel</b><time>8:00</time></span>
           <span class="about">Cellos, a choir, a flute and a harp, taking their time in a big room</span>
         </button>
-        <span class="links"><a href="scores/v1/pieces/chapel.txt" aria-label="Read Chapel as it is written">Text</a><a href="https://github.com/TracelineStudio/traceline-score-music/releases/latest/download/Chapel.flac" aria-label="Download Chapel as FLAC">FLAC</a></span>
+        <span class="links"><a data-score href="scores/v1/pieces/chapel.txt" aria-label="Read Chapel as it is written">Text</a><a href="https://github.com/TracelineStudio/traceline-score-music/releases/latest/download/Chapel.flac" aria-label="Download Chapel as FLAC">FLAC</a></span>
       </li>
       <li class="piece" aria-current="false">
         <button class="card" type="button" aria-label="Play Cloister, 8:00">
@@ -329,7 +359,7 @@
           <span class="name"><b>Cloister</b><time>8:00</time></span>
           <span class="about">Long string notes, a flute over them, a glint of glass now and then</span>
         </button>
-        <span class="links"><a href="scores/v1/pieces/cloister.txt" aria-label="Read Cloister as it is written">Text</a><a href="https://github.com/TracelineStudio/traceline-score-music/releases/latest/download/Cloister.flac" aria-label="Download Cloister as FLAC">FLAC</a></span>
+        <span class="links"><a data-score href="scores/v1/pieces/cloister.txt" aria-label="Read Cloister as it is written">Text</a><a href="https://github.com/TracelineStudio/traceline-score-music/releases/latest/download/Cloister.flac" aria-label="Download Cloister as FLAC">FLAC</a></span>
       </li>
       <li class="piece" aria-current="false">
         <button class="card" type="button" aria-label="Play Lantern, 2:18">
@@ -337,7 +367,7 @@
           <span class="name"><b>Lantern</b><time>2:18</time></span>
           <span class="about">A dark synth arpeggio that never stops moving</span>
         </button>
-        <span class="links"><a href="scores/v1/pieces/lantern.txt" aria-label="Read Lantern as it is written">Text</a><a href="https://github.com/TracelineStudio/traceline-score-music/releases/latest/download/Lantern.flac" aria-label="Download Lantern as FLAC">FLAC</a></span>
+        <span class="links"><a data-score href="scores/v1/pieces/lantern.txt" aria-label="Read Lantern as it is written">Text</a><a href="https://github.com/TracelineStudio/traceline-score-music/releases/latest/download/Lantern.flac" aria-label="Download Lantern as FLAC">FLAC</a></span>
       </li>
       <li class="piece" aria-current="false">
         <button class="card" type="button" aria-label="Play Mirage, 8:23">
@@ -345,7 +375,7 @@
           <span class="name"><b>Mirage</b><time>8:23</time></span>
           <span class="about">A reed flute over a hand drum, somewhere warm and far away</span>
         </button>
-        <span class="links"><a href="scores/v1/pieces/mirage.txt" aria-label="Read Mirage as it is written">Text</a><a href="https://github.com/TracelineStudio/traceline-score-music/releases/latest/download/Mirage.flac" aria-label="Download Mirage as FLAC">FLAC</a></span>
+        <span class="links"><a data-score href="scores/v1/pieces/mirage.txt" aria-label="Read Mirage as it is written">Text</a><a href="https://github.com/TracelineStudio/traceline-score-music/releases/latest/download/Mirage.flac" aria-label="Download Mirage as FLAC">FLAC</a></span>
       </li>
       <li class="piece" aria-current="false">
         <button class="card" type="button" aria-label="Play Shore, 8:54">
@@ -353,7 +383,7 @@
           <span class="name"><b>Shore</b><time>8:54</time></span>
           <span class="about">Drifting loops, then a soft beat and a bass come in, and leave again</span>
         </button>
-        <span class="links"><a href="scores/v1/pieces/shore.txt" aria-label="Read Shore as it is written">Text</a><a href="https://github.com/TracelineStudio/traceline-score-music/releases/latest/download/Shore.flac" aria-label="Download Shore as FLAC">FLAC</a></span>
+        <span class="links"><a data-score href="scores/v1/pieces/shore.txt" aria-label="Read Shore as it is written">Text</a><a href="https://github.com/TracelineStudio/traceline-score-music/releases/latest/download/Shore.flac" aria-label="Download Shore as FLAC">FLAC</a></span>
       </li>
       <li class="piece" aria-current="false">
         <button class="card" type="button" aria-label="Play Tide, 3:09">
@@ -361,7 +391,7 @@
           <span class="name"><b>Tide</b><time>3:09</time></span>
           <span class="about">A synth arpeggio that rises and ebbs, never quite the same twice</span>
         </button>
-        <span class="links"><a href="scores/v1/pieces/tide.txt" aria-label="Read Tide as it is written">Text</a><a href="https://github.com/TracelineStudio/traceline-score-music/releases/latest/download/Tide.flac" aria-label="Download Tide as FLAC">FLAC</a></span>
+        <span class="links"><a data-score href="scores/v1/pieces/tide.txt" aria-label="Read Tide as it is written">Text</a><a href="https://github.com/TracelineStudio/traceline-score-music/releases/latest/download/Tide.flac" aria-label="Download Tide as FLAC">FLAC</a></span>
       </li>
     </ol>
   </section>
@@ -381,6 +411,19 @@
     <a href="https://github.com/TracelineStudio/traceline-score-music/releases/latest">latest release</a>.</p>
   </footer>
 </main>
+
+<dialog id="score-viewer" aria-labelledby="score-title">
+  <div class="score-head">
+    <div><p class="eyebrow">Text score</p><h2 id="score-title"></h2></div>
+    <form method="dialog"><button type="submit" autofocus>Close</button></form>
+  </div>
+  <div id="score-files" role="group" aria-label="Score files" hidden></div>
+  <div class="score-paper">
+    <h3 id="score-filename"></h3>
+    <p id="score-status" role="status"></p>
+    <pre id="score-text" aria-labelledby="score-filename" tabindex="0" hidden></pre>
+  </div>
+</dialog>
 
 <div id="deck" aria-label="Player">
   <div>
@@ -781,7 +824,7 @@
 
   // Space plays and pauses, unless a control of its own has the keys.
   document.addEventListener("keydown", (event) => {
-    if (event.code !== "Space" || event.target.closest("button, a, input")) return;
+    if (event.code !== "Space" || event.target.closest("button, a, input, dialog")) return;
     event.preventDefault();
     flip();
   });
@@ -791,6 +834,93 @@
     navigator.mediaSession.setActionHandler("previoustrack", () => $("back").click());
     navigator.mediaSession.setActionHandler("nexttrack", () => $("next").click());
   }
+
+  (() => {
+    const viewer = $("score-viewer");
+    if (typeof viewer.showModal !== "function") return;
+    const files = $("score-files"), filename = $("score-filename");
+    const status = $("score-status"), text = $("score-text");
+    let pending;
+
+    function playlistFiles(playlist, source) {
+      const pack = new URL("../", playlist);
+      const seen = new Set([playlist.href]);
+      const parts = [];
+      let entry = "", number = 0;
+      // Follow the playlist's piece directives in order, not the names of files in the pack.
+      for (const raw of source.split("\n")) {
+        const line = raw.replace(/ #.*$/, "").trim();
+        const heading = line.match(/^\[(.+)\]$/);
+        if (heading) { entry = heading[1].trim(); number += 1; }
+        const piece = line.match(/^piece\s+(.+)$/);
+        if (!entry || !piece) continue;
+        const url = new URL(piece[1].split("/").map(encodeURIComponent).join("/"), playlist);
+        if (!url.href.startsWith(pack.href) || seen.has(url.href)) continue;
+        seen.add(url.href);
+        parts.push({ url, label: number + " · " + entry[0].toUpperCase() + entry.slice(1) });
+      }
+      return parts;
+    }
+
+    function showFiles(choices) {
+      files.replaceChildren(...choices.map((file, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = file.label;
+        button.setAttribute("aria-pressed", index === 0);
+        button.addEventListener("click", () => {
+          files.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
+          button.setAttribute("aria-pressed", "true");
+          readFile(file);
+        });
+        return button;
+      }));
+      files.hidden = false;
+    }
+
+    async function readFile(file) {
+      pending?.abort();
+      const request = pending = new AbortController();
+      filename.textContent = decodeURIComponent(file.url.pathname.split("/").pop());
+      text.hidden = true;
+      status.textContent = "Loading text…";
+      try {
+        if (file.source === undefined) {
+          const response = await fetch(file.url, { mode: "same-origin", signal: request.signal });
+          if (!response.ok) throw new Error("Score request failed");
+          file.source = await response.text();
+        }
+        if (request.signal.aborted) return;
+        if (file.playlist && files.hidden) {
+          const parts = playlistFiles(file.url, file.source);
+          if (parts.length) showFiles([file, ...parts]);
+        }
+        status.textContent = "";
+        text.textContent = file.source;
+        text.hidden = false;
+        text.scrollTop = 0;
+      } catch (error) {
+        if (!request.signal.aborted) status.textContent = "Could not load this text file.";
+      }
+    }
+
+    viewer.addEventListener("close", () => { if (!viewer.open) pending?.abort(); });
+    for (const { name, section, item } of [...ALBUMS, ...PIECES]) {
+      const link = (section || item).querySelector("[data-score]");
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const url = new URL(link.href);
+        const playlist = new URL(".", url).pathname.endsWith("/playlists/");
+        files.hidden = true;
+        files.replaceChildren();
+        $("score-title").textContent = name;
+        readFile({ url, playlist, label: "Playlist" });
+        viewer.showModal();
+      });
+    }
+  })();
 </script>
 </body>
 </html>
