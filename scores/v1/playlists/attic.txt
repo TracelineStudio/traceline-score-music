@@ -1,0 +1,7 @@
+format 1
+title Attic
+repeat no
+
+[attic]
+piece ../pieces/attic.txt
+passes 2

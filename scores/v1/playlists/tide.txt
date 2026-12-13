@@ -1,0 +1,7 @@
+format 1
+title Tide
+repeat no
+
+[tide]
+piece ../pieces/tide.txt
+passes 2
