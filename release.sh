@@ -11,7 +11,7 @@
 # again; the second refuses to go while the notes still hold a line that
 # starts with « TO WRITE ».
 #
-# The engine is the clone beside this one, ../traceline-ambient, at the
+# The engine is the clone beside this one, ../traceline-score, at the
 # commit it is on: the playlists in sources/ read their pieces there. It
 # must have no change of its own under crates/, and its commit must be on
 # GitHub before anything is published, since the page links each piece to
@@ -33,15 +33,15 @@ audio=$here/audio
 next=$audio/next
 page=$here/docs/index.html
 rate=48000
-engine_url=https://github.com/TracelineWriter/traceline-ambient
-music_url=https://github.com/TracelineWriter/traceline-ambient-music
+engine_url=https://github.com/TracelineStudio/traceline-score
+music_url=https://github.com/TracelineStudio/traceline-score-music
 todo="TO WRITE"
 
-if [ ! -d "$here/../traceline-ambient/crates/ambient" ]; then
-    echo "no engine beside this repository: clone $engine_url as ../traceline-ambient" >&2
+if [ ! -d "$here/../traceline-score/crates/ambient" ]; then
+    echo "no engine beside this repository: clone $engine_url as ../traceline-score" >&2
     exit 1
 fi
-engine=$(cd "$here/../traceline-ambient" && pwd)
+engine=$(cd "$here/../traceline-score" && pwd)
 
 # Whether the engine's commit is on GitHub, as far as this clone knows.
 pushed() { [ -n "$(git -C "$engine" branch -r --contains "$1" 2>/dev/null)" ]; }
@@ -94,7 +94,7 @@ if [ "${1:-}" = "--publish" ]; then
             echo
             echo "Music by Mickaël Rémond, CC BY 4.0. Some pieces are rendered with instrument samples made by others: see [\`CREDITS.md\`]($music_url/blob/main/CREDITS.md)."
             echo
-            echo "Listen in the browser: <https://tracelinewriter.github.io/traceline-ambient-music/>"
+            echo "Listen in the browser: <https://tracelinestudio.github.io/traceline-score-music/>"
         } >"$body"
         gh release create "$version" --verify-tag --title "$version" \
             --notes-file "$body" "$next"/*.flac
@@ -156,7 +156,7 @@ tool=$next/render
 (
     cd "$engine"
     crates/ambient/bank/fetch.sh crates/ambient/bank/recipe.txt target/ambient/bank-sources "$bank"
-    cargo build --release -p traceline-ambient --features soundfont --example render
+    cargo build --release -p traceline-score --features soundfont --example render
     cp target/release/examples/render "$tool"
 )
 
@@ -253,7 +253,7 @@ edit() {
     sed "$@" "$page" >"$page.new"
     mv "$page.new" "$page"
 }
-edit -E "s#(traceline-ambient/(blob|tree)/)[0-9a-f]{40}#\\1$commit#g"
+edit -E "s#(traceline-score/(blob|tree)/)[0-9a-f]{40}#\\1$commit#g"
 engine_version=$(sed -n 's/^version = "\(.*\)"/\1/p' "$engine/Cargo.toml" | head -1)
 awk -v day="$(LC_ALL=C date '+%-d %B %Y')" -v url="$engine_url" \
     -v version="$engine_version" -v commit="$commit" -v short="$short" '

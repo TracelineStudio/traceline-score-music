@@ -49,7 +49,7 @@ differ from the second version's, because their tags do.
 ## How it was made
 
 The engine at commit `6b6ef69746471650d831b784d62039a449dfc347` of
-<https://github.com/TracelineWriter/traceline-ambient>, built with the
+<https://github.com/TracelineStudio/traceline-score>, built with the
 `soundfont` feature. The commands are run from the root of that clone,
 with this repository cloned beside it.
 
@@ -79,7 +79,7 @@ played through twice and left at its own end, by the playlist of its name
 in `sources/`:
 
 ```bash
-cargo run -p traceline-ambient --release --example render -- --playlist ../traceline-ambient-music/sources/lantern.txt --bits 16 --out Lantern.wav
+cargo run -p traceline-ambient --release --example render -- --playlist ../traceline-score-music/sources/lantern.txt --bits 16 --out Lantern.wav
 ```
 
 The generated pieces have no end. *Cloister* and *Chapel* are eight minutes

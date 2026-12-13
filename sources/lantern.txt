@@ -3,5 +3,5 @@ title Lantern
 repeat no
 
 [lantern]
-piece ../../traceline-ambient/crates/ambient/pieces/lantern.txt
+piece ../../traceline-score/crates/ambient/pieces/lantern.txt
 passes 2

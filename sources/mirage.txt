@@ -3,5 +3,5 @@ title Mirage
 repeat no
 
 [mirage]
-piece ../../traceline-ambient/crates/ambient/pieces/mirage.txt
+piece ../../traceline-score/crates/ambient/pieces/mirage.txt
 passes 2

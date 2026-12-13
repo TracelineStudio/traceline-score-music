@@ -68,7 +68,7 @@ its text as the engine had it then.
 
 *Blazing Rides*: the engine at commit
 `2ab39de4acdbea0705c7c015bda9fd67855e1daa` of
-<https://github.com/TracelineWriter/traceline-ambient>, built with the
+<https://github.com/TracelineStudio/traceline-score>, built with the
 `soundfont` feature, and the general bank built by
 `crates/ambient/bank/fetch.sh` from the recipe of that commit. The
 command is run from the root of that clone:

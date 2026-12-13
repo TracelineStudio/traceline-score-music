@@ -3,5 +3,5 @@ title Attic
 repeat no
 
 [attic]
-piece ../../traceline-ambient/crates/ambient/pieces/attic.txt
+piece ../../traceline-score/crates/ambient/pieces/attic.txt
 passes 2
