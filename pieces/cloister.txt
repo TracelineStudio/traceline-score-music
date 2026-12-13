@@ -5,7 +5,7 @@
 #
 # Play it:
 #   cargo run -p traceline-score --release --features playback \
-#       --example play -- --piece crates/ambient/pieces/cloister.txt
+#       --example play -- --piece ../traceline-score-music/pieces/cloister.txt
 
 format 1
 title Cloister

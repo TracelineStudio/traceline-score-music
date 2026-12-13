@@ -8,7 +8,7 @@
 #
 # Play it:
 #   cargo run -p traceline-score --release --features playback \
-#       --example play -- --piece crates/ambient/pieces/distance.txt
+#       --example play -- --piece ../traceline-score-music/pieces/distance.txt
 
 format 1
 title Distance

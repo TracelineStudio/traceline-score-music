@@ -5,7 +5,7 @@
 #
 # Play it:
 #   cargo run -p traceline-score --release --features playback \
-#       --example play -- --playlist crates/ambient/playlists/adventure.txt
+#       --example play -- --playlist ../traceline-score-music/playlists/adventure.txt
 #
 # Then type: road, forest, cave, chapel, danger, tavern.
 

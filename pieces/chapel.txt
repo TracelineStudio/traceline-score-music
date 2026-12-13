@@ -10,7 +10,7 @@
 #
 # Play it:
 #   cargo run -p traceline-score --release --features playback,soundfont \
-#       --example play -- --piece crates/ambient/pieces/chapel.txt \
+#       --example play -- --piece ../traceline-score-music/pieces/chapel.txt \
 #       --soundfont path/to/a-general-bank.sf2
 
 format 1

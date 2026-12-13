@@ -4,7 +4,7 @@
 #
 # Play it:
 #   cargo run -p traceline-score --release --features playback \
-#       --example play -- --playlist crates/ambient/playlists/evening.txt
+#       --example play -- --playlist ../traceline-score-music/playlists/evening.txt
 #
 # With a SoundFont, Chapel is played on real instruments:
 #   ... --features playback,soundfont ... --soundfont path/to/a-bank.sf2

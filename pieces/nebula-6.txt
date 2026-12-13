@@ -8,10 +8,10 @@
 #
 # Play it:
 #   cargo run -p traceline-score --release --features playback \
-#       --example play -- --piece crates/ambient/pieces/nebula-6.txt
+#       --example play -- --piece ../traceline-score-music/pieces/nebula-6.txt
 #
 # Or after the first five parts, as one piece of music:
-#   ... --example play -- --playlist crates/ambient/playlists/nebula.txt
+#   ... --example play -- --playlist ../traceline-score-music/playlists/nebula.txt
 
 format 1
 title Nebula VI

@@ -18,7 +18,7 @@
 #
 # The refrain is no longer the draft's, in what is under the voice nor
 # in what it sings. The author chose each by ear, from sketches kept
-# in sketches/, beside this file.
+# in the catalog’s ../sketches/ directory.
 #
 # What is under the voice, from daemon-refrain-wall.txt, -riff.txt and
 # -full.txt, then from -broad.txt against what is here: chords of
@@ -65,16 +65,16 @@
 # refrain is for a classical soprano; there are to be passages of
 # electronic rock, on a driven guitar; and there are to be choirs. The
 # guitar is the bank's since 2026-12-03, from two rounds of sketches,
-# sketches/daemon-guitar-*.txt: one through a distortion laid over the
+# ../sketches/daemon-guitar-*.txt: one through a distortion laid over the
 # wall, which a synthesiser still makes under it, and one muted by the
 # palm on the low string. The author took the two together, heard in
-# the first refrain and the riff; then, from sketches/daemon-wide-*.txt,
+# the first refrain and the riff; then, from ../sketches/daemon-wide-*.txt,
 # the guitar on the wall set to the sides, a distortion and an
 # overdrive on each. They are recorded one note at a time,
 # already driven: a real guitar played for this piece is still wanted. The
 # voice here is the bank's voice recorded alone, standing in for her:
 # chosen by the author on 2026-12-03 among three, the others being
-# sketches/daemon-soprano-oohs.txt and daemon-soprano-singer.txt.
+# ../sketches/daemon-soprano-oohs.txt and daemon-soprano-singer.txt.
 #
 # Who plays what:
 #
@@ -107,7 +107,7 @@
 #   5 to 7 of it, eighths and sixteenths around A. It waits for words.
 #
 # The sound was made clearer on 2026-12-04, the author having said it
-# was still a little mushy at times. From sketches/daemon-clear-tight.txt,
+# was still a little mushy at times. From ../sketches/daemon-clear-tight.txt,
 # -presence.txt and -both.txt, the author took the last, heard in the
 # first refrain and the riff: the bass and the low string let go
 # sooner, the bass has less of its pure tone, the wall and the guitars
@@ -115,7 +115,7 @@
 # turned down. Not heard: the rest of the piece with it.
 #
 # The voice and the choir were opened on 2026-12-04, which the clearer
-# sound had left dull above 2 kHz. From sketches/daemon-bright-voice.txt,
+# sound had left dull above 2 kHz. From ../sketches/daemon-bright-voice.txt,
 # -choir.txt and -both.txt, the author took the last, heard in the
 # first refrain and the riff: a bell of 7 dB around 2500 Hz on the
 # voice, where it has less than a real soprano, and one of 5 dB around
@@ -124,7 +124,7 @@
 #
 # The wall was made richer on 2026-12-05, the author having said that
 # what makes the piece monotonous may be the wall above all. From
-# sketches/daemon-wall-rhythm.txt, -figure.txt and -both.txt, the
+# ../sketches/daemon-wall-rhythm.txt, -figure.txt and -both.txt, the
 # author took the last, heard in the first refrain: its strokes
 # change from bar to bar, and two of its four guitars play a figure
 # through the notes of each chord. The last refrain has it too, which
@@ -132,7 +132,7 @@
 #
 # Two things were added on 2026-12-05 where the piece says again what
 # it said, the author finding the whole a little monotonous. From
-# sketches/daemon-vary-*.txt, each heard against the piece: a cello
+# ../sketches/daemon-vary-*.txt, each heard against the piece: a cello
 # under the voice in the verse, and the last refrain's second half
 # lifted, up to the C sharp above. Not taken: the verse on the themes
 # varied, heard five times and never right, and horns under the last
@@ -140,7 +140,7 @@
 #
 # The guitars' strokes move in pitch since 2026-12-05, the author
 # having heard them as long, long, short, short, short on one note.
-# From sketches/daemon-chug-*.txt the author took the one that climbs
+# From ../sketches/daemon-chug-*.txt the author took the one that climbs
 # and falls and leads to the next chord, then asked that the square
 # figure be kept in places, for contrast: bars 1, 3 and 7 of the
 # refrain are struck as they were. Heard in the first refrain; the
@@ -149,11 +149,11 @@
 # The figure of two of the guitars is under the strokes of the two
 # others since 2026-12-06, the author having heard the longer piece
 # through and found its rhythm hard to read. It stood as loud as the
-# strokes and filled their gaps. Chosen from sketches/daemon-read-*.txt,
+# strokes and filled their gaps. Chosen from ../sketches/daemon-read-*.txt,
 # heard in the first refrain.
 #
 # The drums are a recorded kit since 2026-12-06, the engine reading
-# one from a bank since the 4th. Chosen from sketches/daemon-drums-*.txt
+# one from a bank since the 4th. Chosen from ../sketches/daemon-drums-*.txt
 # against the rhythm box and against the kit over the box's kick,
 # heard in the first refrain.
 #
@@ -164,7 +164,7 @@
 # Play it:
 #   cargo run -p traceline-score --release --features playback,soundfont \
 #       --example play -- \
-#       --piece crates/ambient/pieces/daemon-eleison.txt \
+#       --piece ../traceline-score-music/pieces/daemon-eleison.txt \
 #       --soundfont target/ambient/traceline-ambient.sf2
 #
 # Add « --from chorus » to start at the refrain.

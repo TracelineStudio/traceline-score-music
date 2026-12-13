@@ -21,7 +21,7 @@
 #
 # Play it:
 #   cargo run -p traceline-score --release --features playback,soundfont \
-#       --example play -- --piece crates/ambient/pieces/blazing-rides-3.txt \
+#       --example play -- --piece ../traceline-score-music/pieces/blazing-rides-3.txt \
 #       --soundfont target/ambient/traceline-ambient.sf2
 
 format 1

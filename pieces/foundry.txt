@@ -1,5 +1,5 @@
 # « Foundry »: dark, hard synthesiser music of the 1980s kind, whole.
-# It is made from the sketches in « sketches/ », « brut-*.txt », and
+# It is made from the sketches in « ../sketches/ », « brut-*.txt », and
 # every other file named below is there too.
 #
 # Its riff is « brut-riff-stop.txt », which the author chose by
@@ -167,7 +167,7 @@
 # Play it, with the bank, for its guitar and its drums:
 #   cargo run -p traceline-score --release \
 #       --features playback,soundfont --example play -- \
-#       --piece crates/ambient/pieces/foundry.txt \
+#       --piece ../traceline-score-music/pieces/foundry.txt \
 #       --soundfont target/ambient/traceline-ambient.sf2
 
 format 1

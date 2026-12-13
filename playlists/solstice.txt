@@ -15,13 +15,13 @@
 # Play it:
 #   cargo run -p traceline-score --release --features playback,soundfont \
 #       --example play -- \
-#       --playlist crates/ambient/playlists/solstice.txt \
+#       --playlist ../traceline-score-music/playlists/solstice.txt \
 #       --soundfont target/ambient/traceline-ambient.sf2
 #
 # Or write it to a file, whole, to its end:
 #   cargo run -p traceline-score --release --features soundfont \
 #       --example render -- \
-#       --playlist crates/ambient/playlists/solstice.txt \
+#       --playlist ../traceline-score-music/playlists/solstice.txt \
 #       --soundfont target/ambient/traceline-ambient.sf2 --bits 16 \
 #       --out target/ambient/album/Solstice.wav
 

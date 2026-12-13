@@ -3,7 +3,7 @@
 # share is in blazing-rides-album.txt beside this file.
 #
 # A march heard from where it passes. It is the march the author heard
-# on 2026-11-30, « sketches/epic-march.txt », with its short strings and
+# on 2026-11-30, « ../sketches/epic-march.txt », with its short strings and
 # its timpani's roll, and an end made to be left: the next part comes in
 # over it.
 #
@@ -24,7 +24,7 @@
 #
 # Play it:
 #   cargo run -p traceline-score --release --features playback,soundfont \
-#       --example play -- --piece crates/ambient/pieces/blazing-rides-1.txt \
+#       --example play -- --piece ../traceline-score-music/pieces/blazing-rides-1.txt \
 #       --soundfont target/ambient/traceline-ambient.sf2
 
 format 1

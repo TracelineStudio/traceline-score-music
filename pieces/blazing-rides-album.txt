@@ -107,7 +107,7 @@ format 1
 # A roll, for the timpani: a bar of sixteenth notes on the low fifth,
 # soft and then full. Played « faster » it is half a bar of
 # thirty-seconds, which is what a roll is. The author kept it in the
-# march, « sketches/epic-march.txt », on 2026-11-30.
+# march, « ../sketches/epic-march.txt », on 2026-11-30.
 [motif roll]
 5,,? 5,,? 5,,? 5,,? 5,,? 5,,? 5,,? 5,,? 5,, 5,, 5,, 5,, 5,, 5,, 5,, 5,, |
 

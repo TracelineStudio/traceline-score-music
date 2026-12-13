@@ -155,7 +155,7 @@ And of the two sketches that are not built, read by the engine:
 - **Another key.** A line of degrees holds when the `key` line changes.
   The two others are written again.
 
-In the words of `notation-kinds.md`, these are three writings of one
+Using the engine’s [notation design notes](https://github.com/TracelineStudio/traceline-score/blob/34906b9eeb280fd2d1f345ad33d9454b4dbc7080/crates/ambient/pieces/sketches/notation-kinds.md), these are three writings of one
 alphabet, the chord, as a note and a degree are two writings of a pitch.
 A `chords` track now takes two of them, on one line if need be.
 

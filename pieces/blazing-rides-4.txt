@@ -24,17 +24,17 @@
 #   close    one chord with no third in it, on E, a last roll, and
 #            silence
 #
-# The two pairs are « sketches/epic-finale-pairs.txt », as they were
+# The two pairs are « ../sketches/epic-finale-pairs.txt », as they were
 # heard. The author heard the piece through on 2026-12-01, when it ended
 # in D minor, and said it holds for this version; nothing was said of
 # this part apart from the others. The lift was taken into it afterwards
-# that day: the author heard it in « sketches/epic-lift.txt », which plays
+# that day: the author heard it in « ../sketches/epic-lift.txt », which plays
 # this ending both ways, and said it holds. It has not been heard in the
 # piece played through. The levels are set by measure.
 #
 # Play it:
 #   cargo run -p traceline-score --release --features playback,soundfont \
-#       --example play -- --piece crates/ambient/pieces/blazing-rides-4.txt \
+#       --example play -- --piece ../traceline-score-music/pieces/blazing-rides-4.txt \
 #       --soundfont target/ambient/traceline-ambient.sf2
 
 format 1

@@ -6,7 +6,7 @@
 #
 # Play it:
 #   cargo run -p traceline-score --release --features playback \
-#       --example play -- --piece crates/ambient/pieces/tide.txt
+#       --example play -- --piece ../traceline-score-music/pieces/tide.txt
 
 format 1
 title Tide

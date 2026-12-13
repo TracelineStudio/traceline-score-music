@@ -7,7 +7,7 @@
 #
 # Play it:
 #   cargo run -p traceline-score --release --features playback \
-#       --example play -- --piece crates/ambient/pieces/drift.txt
+#       --example play -- --piece ../traceline-score-music/pieces/drift.txt
 
 format 1
 title Drift

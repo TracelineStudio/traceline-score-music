@@ -19,7 +19,7 @@ format 1
 #
 # Chosen by ear on 2026-12-02, under the theme of the first part, among
 # three sketches of the sequence and over the pulse in every bar:
-# « nebula-pulse-answer.txt » under « sketches/ », with « -rests » and
+# « nebula-pulse-answer.txt » under « ../sketches/ », with « -rests » and
 # « -led » beside it. Two places take it: the first part, and the return
 # of the last.
 [motif pace]
@@ -40,7 +40,7 @@ format 1
 #
 # Chosen by ear on 2026-11-30 among three sketches of the theme, over the
 # melody played level from end to end: « nebula-phrase-marked.txt »
-# under « sketches/ », with « -plain », « -hand » and « -breath » beside
+# under « ../sketches/ », with « -plain », « -hand » and « -breath » beside
 # it.
 [motif theme]
 a4:6 d5:2? f5:4! e5:4 | ~d5:12? -:4 |
@@ -175,7 +175,7 @@ a5:28 -:4 | f5:28 -:4 | g5:16 ~bb5:12 -:4 | a5:28 -:4 |
 #
 # Chosen by ear on 2026-11-30, on the theme of the first part, among
 # three sketches and over the chords as « round » has them, below:
-# « nebula-round-walk.txt » under « sketches/ », with « -plain »,
+# « nebula-round-walk.txt » under « ../sketches/ », with « -plain »,
 # « -held » and « -colour » beside it. Two places take it: the first
 # part, and the return of the last.
 [motif walk]

@@ -13,11 +13,11 @@
 #
 # Play it:
 #   cargo run -p traceline-score --release --features playback \
-#       --example play -- --playlist crates/ambient/playlists/nebula.txt
+#       --example play -- --playlist ../traceline-score-music/playlists/nebula.txt
 #
 # Or write it to a file, whole, to its end:
 #   cargo run -p traceline-score --release --example render -- \
-#       --playlist crates/ambient/playlists/nebula.txt --bits 16 \
+#       --playlist ../traceline-score-music/playlists/nebula.txt --bits 16 \
 #       --out target/ambient/album/Nebula.wav
 
 format 1

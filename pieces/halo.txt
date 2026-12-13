@@ -8,7 +8,7 @@
 #
 # Play it:
 #   cargo run -p traceline-score --release --features playback \
-#       --example play -- --piece crates/ambient/pieces/halo.txt
+#       --example play -- --piece ../traceline-score-music/pieces/halo.txt
 
 format 1
 title Halo
