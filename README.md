@@ -13,7 +13,10 @@ separately as FLAC on the
 In the browser, with nothing to download:
 **<https://tracelinestudio.github.io/traceline-score-music/>**. The page
 is `docs/index.html` here, and `publish.sh` builds and publishes it with
-its own copy of the audio: the top of that script says why.
+its own copy of the audio: the top of that script says why. Choose **Read
+it as text** on an album or **Text** on a piece to read the score without
+leaving the page. A playlist opens with its own text and lets you choose
+each of its score files in playing order.
 
 To keep the files, take the latest
 [release](https://github.com/TracelineStudio/traceline-score-music/releases/latest).
@@ -81,6 +84,13 @@ When the catalog changes, create a new pack with
 URLs stay valid. `python3 score-pack.py check v2` verifies that the new
 pack matches the catalog. A local `./release.sh` build repoints the page's
 text links to the pack used for the render.
+
+To check the text viewer, serve the built `site/` over HTTP. With
+Playwright and its Chromium browser installed, run
+`node tests/score-viewer.cjs http://127.0.0.1:8000/` (use the URL of the
+local site). Set `SCORE_BROWSER=webkit` to use Playwright's WebKit instead.
+The check opens the catalog text links and compares what the viewer shows
+with the files in the served pack.
 
 ## Licence
 
